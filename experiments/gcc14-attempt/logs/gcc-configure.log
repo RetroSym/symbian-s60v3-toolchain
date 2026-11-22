@@ -1,0 +1,124 @@
+checking build system type... x86_64-pc-linux-gnu
+checking host system type... x86_64-pc-linux-gnu
+checking target system type... arm-none-symbianelf
+checking for a BSD-compatible install... /usr/bin/install -c
+checking whether ln works... yes
+checking whether ln -s works... yes
+checking for a sed that does not truncate output... /usr/bin/sed
+checking for gawk... gawk
+checking for libitm support... no
+checking for libsanitizer support... no
+checking for libvtv support... no
+checking for libphobos support... no
+checking for gcc... gcc -std=gnu17
+checking whether the C compiler works... yes
+checking for C compiler default output file name... a.out
+checking for suffix of executables... 
+checking whether we are cross compiling... no
+checking for suffix of object files... o
+checking whether we are using the GNU C compiler... yes
+checking whether gcc -std=gnu17 accepts -g... yes
+checking for gcc -std=gnu17 option to accept ISO C89... none needed
+checking for gcc -std=gnu17 option to accept ISO C99... none needed
+checking whether we are using the GNU C++ compiler... yes
+checking whether g++ -std=gnu++17 accepts -g... yes
+checking whether g++ accepts -static-libstdc++ -static-libgcc... yes
+checking for gnatbind... no
+checking for gnatmake... no
+checking whether compiler driver understands Ada and is recent enough... no
+checking for gdc... no
+checking whether the D compiler works... no
+checking for cargo... no
+checking how to compare bootstrapped objects... cmp --ignore-initial=16 $$f1 $$f2
+checking whether g++ -std=gnu++17 supports C++11 features by default... yes
+checking for objdir... .libs
+configure: WARNING: using in-tree isl, disabling version check
+*** This configuration is not supported in the following subdirectories:
+     target-libquadmath target-libitm target-libsanitizer target-libvtv target-libphobos target-libffi gnattools gotools libgrust target-libada target-zlib target-libbacktrace target-libgfortran target-libgo target-libgm2 target-libobjc target-libgrust target-libgomp target-libatomic target-libssp
+    (Any other directories should still work fine.)
+checking for default BUILD_CONFIG... 
+checking for --enable-vtable-verify... no
+checking for bison... bison -y
+checking for bison... bison
+checking for gm4... no
+checking for gnum4... no
+checking for m4... m4
+checking for flex... flex
+checking for flex... flex
+checking for makeinfo... makeinfo
+checking for expect... no
+checking for runtest... no
+checking for ar... ar
+checking for as... as
+checking for dlltool... no
+checking for dsymutil... dsymutil
+checking for ld... ld
+checking for lipo... no
+checking for nm... nm
+checking for ranlib... ranlib
+checking for strip... strip
+checking for windres... no
+checking for windmc... no
+checking for objcopy... objcopy
+checking for objdump... objdump
+checking for otool... no
+checking for readelf... readelf
+checking for -plugin option... --plugin /usr/lib/gcc/x86_64-pc-linux-gnu/16/liblto_plugin.so
+checking for arm-none-symbianelf-cc... no
+checking for arm-none-symbianelf-gcc... no
+checking for arm-none-symbianelf-c++... no
+checking for arm-none-symbianelf-g++... no
+checking for arm-none-symbianelf-cxx... no
+checking for arm-none-symbianelf-gxx... no
+checking for arm-none-symbianelf-gcc... no
+checking for arm-none-symbianelf-gfortran... no
+checking for arm-none-symbianelf-gccgo... no
+checking for arm-none-symbianelf-gdc... no
+checking for arm-none-symbianelf-gm2... no
+checking for ar... $WORK/gcc/arm-none-symbianelf/bin/ar
+checking for as... $WORK/gcc/arm-none-symbianelf/bin/as
+checking for dlltool... no
+checking for arm-none-symbianelf-dlltool... no
+checking for dsymutil... no
+checking for arm-none-symbianelf-dsymutil... no
+checking for ld... $WORK/gcc/arm-none-symbianelf/bin/ld
+checking for lipo... no
+checking for arm-none-symbianelf-lipo... no
+checking for nm... $WORK/gcc/arm-none-symbianelf/bin/nm
+checking for objcopy... $WORK/gcc/arm-none-symbianelf/bin/objcopy
+checking for objdump... $WORK/gcc/arm-none-symbianelf/bin/objdump
+checking for otool... no
+checking for arm-none-symbianelf-otool... no
+checking for ranlib... $WORK/gcc/arm-none-symbianelf/bin/ranlib
+checking for readelf... $WORK/gcc/arm-none-symbianelf/bin/readelf
+checking for strip... $WORK/gcc/arm-none-symbianelf/bin/strip
+checking for windres... no
+checking for arm-none-symbianelf-windres... no
+checking for windmc... no
+checking for arm-none-symbianelf-windmc... no
+checking where to find the target ar... pre-installed in $WORK/gcc/arm-none-symbianelf/bin
+checking where to find the target as... pre-installed in $WORK/gcc/arm-none-symbianelf/bin
+checking where to find the target cc... just compiled
+checking where to find the target c++... just compiled
+checking where to find the target c++ for libstdc++... just compiled
+checking where to find the target dlltool... pre-installed
+checking where to find the target dsymutil... pre-installed
+checking where to find the target gcc... just compiled
+checking where to find the target gfortran... pre-installed
+checking where to find the target gccgo... pre-installed
+checking where to find the target gdc... pre-installed
+checking where to find the target gm2... pre-installed
+checking where to find the target ld... pre-installed in $WORK/gcc/arm-none-symbianelf/bin
+checking where to find the target lipo... pre-installed
+checking where to find the target nm... pre-installed in $WORK/gcc/arm-none-symbianelf/bin
+checking where to find the target objcopy... pre-installed in $WORK/gcc/arm-none-symbianelf/bin
+checking where to find the target objdump... pre-installed in $WORK/gcc/arm-none-symbianelf/bin
+checking where to find the target otool... pre-installed
+checking where to find the target ranlib... pre-installed in $WORK/gcc/arm-none-symbianelf/bin
+checking where to find the target readelf... pre-installed in $WORK/gcc/arm-none-symbianelf/bin
+checking where to find the target strip... pre-installed in $WORK/gcc/arm-none-symbianelf/bin
+checking where to find the target windres... pre-installed
+checking where to find the target windmc... pre-installed
+checking whether to enable maintainer-specific portions of Makefiles... no
+configure: creating ./config.status
+config.status: creating Makefile

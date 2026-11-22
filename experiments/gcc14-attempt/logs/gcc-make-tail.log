@@ -1,0 +1,40 @@
+libtool: compile:  gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I.. -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_gcdext -DNO_ASM -g -O2 -c gcdext.c -o gcdext.o
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I..  -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_`echo div_q | sed 's/_$//'`  -DNO_ASM -g -O2   -c -o div_q.lo div_q.c
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I..  -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_`echo tdiv_qr | sed 's/_$//'`  -DNO_ASM -g -O2   -c -o tdiv_qr.lo tdiv_qr.c
+libtool: compile:  gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I.. -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_gcdext_lehmer -DNO_ASM -g -O2 -c gcdext_lehmer.c -o gcdext_lehmer.o
+libtool: compile:  gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I.. -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_div_q -DNO_ASM -g -O2 -c div_q.c -o div_q.o
+libtool: compile:  gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I.. -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_gcd_subdiv_step -DNO_ASM -g -O2 -c gcd_subdiv_step.c -o gcd_subdiv_step.o
+yes
+checking for unsigned long long int... libtool: compile:  gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I.. -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_tdiv_qr -DNO_ASM -g -O2 -c tdiv_qr.c -o tdiv_qr.o
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I..  -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_`echo jacbase | sed 's/_$//'`  -DNO_ASM -g -O2   -c -o jacbase.lo jacbase.c
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I..  -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_`echo jacobi_2 | sed 's/_$//'`  -DNO_ASM -g -O2   -c -o jacobi_2.lo jacobi_2.c
+libtool: compile:  gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I.. -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_jacbase -DNO_ASM -g -O2 -c jacbase.c -o jacbase.o
+yes
+checking for iconv... (cached) yes
+checking for working iconv... (cached) yes
+checking whether iconv is compatible with its POSIX signature... (cached) yes
+libtool: compile:  gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I.. -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_jacobi_2 -DNO_ASM -g -O2 -c jacobi_2.c -o jacobi_2.o
+/bin/sh ../libtool  --tag=CC   --mode=compile gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I..  -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_`echo jacobi | sed 's/_$//'`  -DNO_ASM -g -O2   -c -o jacobi.lo jacobi.c
+checking for inttypes.h... (cached) yes
+checking for unistd.h... (cached) yes
+checking for sys/param.h... (cached) yes
+checking for getcwd... (cached) yes
+checking for getegid... libtool: compile:  gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I.. -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_jacobi -DNO_ASM -g -O2 -c jacobi.c -o jacobi.o
+yes
+checking for geteuid... /bin/sh ../libtool  --tag=CC   --mode=compile gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I..  -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_`echo get_d | sed 's/_$//'`  -DNO_ASM -g -O2   -c -o get_d.lo get_d.c
+make: *** [Makefile:7351: configure-gettext] Terminated
+make: *** [Makefile:5196: all-gmp] Terminated
+Terminated                 gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I.. -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_div_q -DNO_ASM -g -O2 -c div_q.c -o div_q.o
+Terminated                 gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I.. -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_jacobi_2 -DNO_ASM -g -O2 -c jacobi_2.c -o jacobi_2.o
+Terminated                 gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I.. -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_tdiv_qr -DNO_ASM -g -O2 -c tdiv_qr.c -o tdiv_qr.o
+Terminated                 gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I.. -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_gcdext -DNO_ASM -g -O2 -c gcdext.c -o gcdext.o
+make[2]: *** [Makefile:997: all-recursive] Terminated
+make[1]: *** [Makefile:787: all] Terminated
+make[3]: *** [Makefile:492: get_d.lo] Terminated
+Terminated                 gcc -std=gnu17 -DHAVE_CONFIG_H -I. -I../../../gcc-14.2.0/gmp/mpn -I.. -D__GMP_WITHIN_GMP -I../../../gcc-14.2.0/gmp -DOPERATION_gcdext_lehmer -DNO_ASM -g -O2 -c gcdext_lehmer.c -o gcdext_lehmer.o
+make[3]: *** [Makefile:492: tdiv_qr.lo] Error 1
+make[3]: *** [Makefile:492: jacobi_2.lo] Error 1
+make[3]: *** [Makefile:492: div_q.lo] Error 1
+make[3]: *** [Makefile:492: gcdext_lehmer.lo] Error 1
+make[3]: *** [Makefile:492: gcdext.lo] Error 1
+make[3]: *** [Makefile:492: jacobi.lo] Error 1

@@ -1,0 +1,24 @@
+// hellopyd.pyd: minimal native Python extension for PyS60 1.4.5 (S60 3rd Ed)
+TARGET          hellopyd.pyd
+TARGETTYPE      dll
+// 0x1000008d = KDynamicLibraryUid; the second UID must be unique per DLL.
+// 0xE0000000-0xEFFFFFFF is the unprotected (test / self-signed) range.
+UID             0x1000008d 0xE5A1B2C3
+// A PYD needs at least the capabilities of the app that loads it. These are
+// the ones a self-signed certificate can grant.
+CAPABILITY      LocalServices NetworkServices ReadUserData WriteUserData UserEnvironment
+VENDORID        0
+EPOCALLOWDLLDATA
+
+SOURCEPATH      ..\src
+SOURCE          hellopyd.cpp
+
+USERINCLUDE     ..\src
+SYSTEMINCLUDE   \epoc32\include
+SYSTEMINCLUDE   \epoc32\include\python
+SYSTEMINCLUDE   \epoc32\include\libc
+
+LIBRARY         python222.lib euser.lib
+
+// the export list (inithellopyd at ordinal 1) is ..\eabi\hellopyd.def
+NOSTRICTDEF

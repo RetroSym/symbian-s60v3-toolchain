@@ -1,0 +1,16 @@
+# archives: kept in GitHub Releases (tag "archives"), fetched by fetch.sh
+/downloads/
+*.part[0-9]*
+# everything setup.sh unpacks or builds
+/csl-gcc/
+/compat-bin/
+/gnupoc/
+/gnupoc-bin/
+/s60_32/
+/pys60-sdk-src/
+/apipack/
+/env.sh
+/setup.log
+# example build output
+/examples/*/out/
+.mirrors

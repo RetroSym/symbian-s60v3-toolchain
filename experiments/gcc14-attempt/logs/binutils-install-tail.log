@@ -1,0 +1,20 @@
+if test -n ""; then \
+	/bin/sh ../../binutils-2.29.1/libiberty/../mkinstalldirs $WORK/gcc/lib/`gcc -g -O2 -print-multi-os-directory`; \
+	/usr/bin/install -c -m 644 ./libiberty.a $WORK/gcc/lib/`gcc -g -O2 -print-multi-os-directory`/./libiberty.an; \
+	( cd $WORK/gcc/lib/`gcc -g -O2 -print-multi-os-directory` ; chmod 644 ./libiberty.an ;ranlib ./libiberty.an ); \
+	mv -f $WORK/gcc/lib/`gcc -g -O2 -print-multi-os-directory`/./libiberty.an $WORK/gcc/lib/`gcc -g -O2 -print-multi-os-directory`/./libiberty.a; \
+	case "" in \
+	  /*)    thd=;; \
+	  *)     thd=$WORK/gcc/include/;; \
+	esac; \
+	/bin/sh ../../binutils-2.29.1/libiberty/../mkinstalldirs ${thd}; \
+	for h in ../../binutils-2.29.1/libiberty/../include/ansidecl.h ../../binutils-2.29.1/libiberty/../include/demangle.h ../../binutils-2.29.1/libiberty/../include/dyn-string.h ../../binutils-2.29.1/libiberty/../include/fibheap.h ../../binutils-2.29.1/libiberty/../include/floatformat.h ../../binutils-2.29.1/libiberty/../include/hashtab.h ../../binutils-2.29.1/libiberty/../include/libiberty.h ../../binutils-2.29.1/libiberty/../include/objalloc.h ../../binutils-2.29.1/libiberty/../include/partition.h ../../binutils-2.29.1/libiberty/../include/safe-ctype.h ../../binutils-2.29.1/libiberty/../include/sort.h ../../binutils-2.29.1/libiberty/../include/splay-tree.h ../../binutils-2.29.1/libiberty/../include/timeval-utils.h; do \
+	  /usr/bin/install -c -m 644 $h ${thd}; \
+	done; \
+fi
+make[3]: Entering directory '$WORK/build/b-binutils/libiberty/testsuite'
+make[3]: Nothing to be done for 'install'.
+make[3]: Leaving directory '$WORK/build/b-binutils/libiberty/testsuite'
+make[2]: Leaving directory '$WORK/build/b-binutils/libiberty'
+make[1]: Nothing to be done for 'install-strip-target'.
+make[1]: Leaving directory '$WORK/build/b-binutils'
