@@ -290,6 +290,12 @@ build was stopped before it finished, and GCCE 3.4.3 turned out to be enough.
   [`nokia_sdks_n_dev_tools`](https://archive.org/details/nokia_sdks_n_dev_tools) collection.
 - **Jussi Ylänen** for [ensymble](https://code.google.com/archive/p/ensymble/).
 
+## Projects built with this toolchain
+
+- [RetroTele](https://github.com/manojanasuri16/RetroTele), [RetroSend](https://github.com/manojanasuri16/RetroSend) and [RetroTorch](https://github.com/manojanasuri16/RetroTorch): the N79 apps.
+- [telegram-call-engine-c](https://github.com/manojanasuri16/telegram-call-engine-c), [mtproto-py22](https://github.com/manojanasuri16/mtproto-py22), [opus-symbian-s60](https://github.com/manojanasuri16/opus-symbian-s60), [symbian-s60v3-media-notes](https://github.com/manojanasuri16/symbian-s60v3-media-notes), [symbian-torch-pyd](https://github.com/manojanasuri16/symbian-torch-pyd), [localsend-py22](https://github.com/manojanasuri16/localsend-py22) and [pys60-toolbox](https://github.com/manojanasuri16/pys60-toolbox): reusable parts extracted from them.
+- Everything is listed on [RetroArchive](https://manojanasuri16.github.io/RetroArchive/) (see the [Open source page](https://manojanasuri16.github.io/RetroArchive/opensource/)).
+
 ## Licence
 
 The scripts, docs and examples in this repository are under the [MIT licence](LICENSE).
