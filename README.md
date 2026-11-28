@@ -317,6 +317,10 @@ looks in them, and `publish-release.sh` uploads all archives to them.
 modern GCC 14 + binutils 2.29 for `arm-none-symbianelf`. Binutils worked. The GCC
 build was stopped before it finished, and GCCE 3.4.3 turned out to be enough.
 
+## Setting this up with an AI agent
+
+[symbian-dev-kit](https://github.com/manojanasuri16/symbian-dev-kit) has an `AGENTS.md`, a portable skill and a short guide, so Claude Code (or Codex, Cursor, Gemini CLI) can run this setup and build apps for you.
+
 ## Credits
 
 - **Martin Storsjö** for [GnuPoc](https://www.martin.st/symbian/), which made
