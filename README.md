@@ -50,14 +50,18 @@ firmware; the edition is fixed per model:
 | Edition | Symbian OS | Example phones | SDK | This repo |
 |---|---|---|---|---|
 | S60 3rd Edition (initial) | 9.1 | N73, N80, N93, E60, E61, E70, 3250, 5500 | S60 3.0 | no |
-| S60 3rd Edition **FP1** | 9.2 | **N82**, N95, N81, E51, E71, E63, E66, 6120c, 6124c | S60 3.1 | not yet |
+| S60 3rd Edition **FP1** | 9.2 | **N82**, N95, N81, E51, E71, E63, E66, 6120c, 6124c | S60 3.1 | **yes** (`s60_31/`, optional) |
 | S60 3rd Edition **FP2** | 9.3 | **N79**, N85, N96, N78, E75, E52, E55, E72, 6220c, 6210n, 5320, 5630 | S60 3.2 | **yes** |
 
 - The compiler (GCCE 3.4.3) and the native tools are the same for all three;
   only the SDK (`EPOCROOT`) differs. GnuPoc also ships `install_gnupoc_s60_31`
   for the FP1 SDK.
-- The FP1 SDK is still on archive.org (`S60_SDK_3.1_CPP_v1.0.1_en.zip`, and the
-  older `s60v3.1_SDK.zip`), together with `S60_3rd_Ed_SDK_FP1_API_Plug-In_Pack_v2_5.zip`.
+- The FP1 SDK is `S60_3rd_sdk_fp1.zip` on archive.org (372 MB; the 3.1 C++ SDK). `setup.sh`
+  fetches it and installs it into `s60_31/` as a second `EPOCROOT`; source `env-fp1.sh`
+  to build against it. Skip it with `WITH_FP1=0 sh setup.sh`. Use it as a compile check
+  that code uses no FP2-only API (e.g. ECam *Advanced Settings* does not exist on FP1:
+  build the `_fp1` variant of such a module). The FP1 `e32def.h` gets the same one-line
+  fix as FP2 so plain-C PyS60 modules compile.
 - A `.pyd` that uses only APIs that exist in 3.1 (like `examples/hellopyd`) will
   usually load on FP1 too. It is still safer to build FP1 binaries with the FP1 SDK.
 - **Python for S60 1.4.5** has one 3rd Edition runtime for all three
@@ -135,8 +139,9 @@ gnupoc/              unpacked GnuPoc package               (generated)
 gnupoc-bin/          bldmake / abld wrappers               (generated)
 compat-bin/          host gcc/g++ wrappers                 (generated)
 s60_32/              S60 3.2 SDK = EPOCROOT                (generated)
+s60_31/              S60 3.1 (FP1) SDK, optional EPOCROOT  (generated)
 pys60-sdk-src/, apipack/   unpacked plugins                (generated)
-env.sh               EPOCROOT + PATH                       (generated)
+env.sh, env-fp1.sh   EPOCROOT + PATH (FP2 / FP1)           (generated)
 ```
 
 ## Using the toolchain
@@ -262,6 +267,7 @@ origin, licence and checksum of each one.
 | `gnupoc-package-1.22.tar.gz` | 9 MB | GnuPoc: SDK installers and native tool sources |
 | `S60_3rd_FP2_SDK_v1_1_1.zip` | 466 MB | Nokia S60 3rd Edition FP2 SDK v1.1.1 (= `S60_SDK_3.2_v1.1.1_en.zip`) |
 | `S60_3rd_Ed_SDK_FP2_API_Plug-In_Pack_LLA_1_3.zip` | 22 MB | Nokia FP2 API Plug-In Pack 1.3 |
+| `S60_3rd_sdk_fp1.zip` | 355 MB | Nokia S60 3rd Edition FP1 SDK (3.1), optional, from archive.org |
 | `PyS60_1.4.5.zip` | 26 MB | Python for S60 1.4.5: phone `.sis` files + SDK plugin |
 
 ## Maintaining the release

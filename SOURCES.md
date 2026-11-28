@@ -11,6 +11,7 @@ Nokia ones are downloaded from archive.org. `fetch.sh` checks every file against
 | `gnupoc-package-1.22.tar.gz` | https://www.martin.st/symbian/ | GPL v2 (its COPYING); bundled tool sources keep their own notices | yes |
 | `PyS60_1.4.5.zip` | https://archive.org/download/nokia_sdks_n_dev_tools/PyS60_1.4.5.zip (orig. sourceforge.net/projects/pys60) | Apache 2.0 + Python licence (Nokia open-sourced PyS60) | yes |
 | `S60_3rd_FP2_SDK_v1_1_1.zip` | https://archive.org/download/nokia_sdks_n_dev_tools/S60_3rd_FP2_SDK_v1_1_1.zip (orig. Forum Nokia) | Nokia SDK EULA (proprietary) | no, from archive.org |
+| `S60_3rd_sdk_fp1.zip` | https://archive.org/download/nokia_sdks_n_dev_tools/S60_3rd_sdk_fp1.zip (orig. Forum Nokia; SHA-1 `4a7916977056832506994af445bca680a6c24ea8`, 371828742 bytes) | Nokia SDK EULA (proprietary) | no, from archive.org |
 | `S60_3rd_Ed_SDK_FP2_API_Plug-In_Pack_LLA_1_3.zip` | https://archive.org/download/nokia_sdks_n_dev_tools/S60_3rd_Ed_SDK_FP2_API_Plug-In_Pack_LLA_1_3.zip (orig. Forum Nokia) | Nokia Limited Licence Agreement (proprietary) | no, from archive.org |
 
 The archive.org copies were checked against the archive.org SHA-1s and are

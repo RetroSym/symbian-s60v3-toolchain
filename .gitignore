@@ -7,9 +7,12 @@
 /gnupoc/
 /gnupoc-bin/
 /s60_32/
+/s60_31/
 /pys60-sdk-src/
 /apipack/
 /env.sh
+/env-fp1.sh
+/setup-fp1.log
 /setup.log
 # example build output
 /examples/*/out/

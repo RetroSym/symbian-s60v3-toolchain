@@ -1,5 +1,5 @@
 #!/bin/sh
-# One-time setup of a Symbian C++ toolchain for S60 3rd Edition FP2
+# One-time setup of a Symbian C++ toolchain for S60 3rd Edition FP2 (+ optional FP1)
 # (S60 3.2, e.g. Nokia N79 / N85 / E75 / 6220c) on a modern x86_64 Linux,
 # using GnuPoc (https://www.martin.st/symbian/). Everything is installed
 # inside this directory; nothing goes to the system or to $HOME.
@@ -63,6 +63,21 @@ sed -i "s#^EKA2TOOLS=.*#EKA2TOOLS=$TOP/csl-gcc/bin#" gnupoc-bin/gnupoc-common.sh
 # old SDK perl uses defined(%hash) / defined(@array), an error in modern perl
 find s60_32/epoc32/tools -name "*.pm" -o -name "*.pl" | xargs perl -pi -e 's/\bdefined\s*\(\s*([%@])/(\1/g; s/\bdefined\s+([%@])/\1/g'
 
+# 3b. the S60 3.1 (3rd Edition FP1, Nokia N82/N95/E61...) SDK, second EPOCROOT.
+# Optional compile-time check that code uses no FP2-only API (skip with WITH_FP1=0)
+if [ "${WITH_FP1:-1}" = 1 ] && [ ! -d s60_31/epoc32 ]; then
+  sh ./fetch.sh S60_3rd_sdk_fp1.zip
+  (cd gnupoc/gnupoc-package-1.22/sdks &&
+    ./install_gnupoc_s60_31 "$TOP/downloads/S60_3rd_sdk_fp1.zip" "$TOP/s60_31")
+  find s60_31/epoc32/tools -name "*.pm" -o -name "*.pl" | xargs perl -pi -e 's/\bdefined\s*\(\s*([%@])/(\1/g; s/\bdefined\s+([%@])/\1/g'
+  # plain C (PyS60 modules) cannot use the magic-value initializer in e32def.h; same fix as FP2
+  sed -i 's/^static const char\* const KSuppressPlatSecDiagnostic = KSuppressPlatSecDiagnosticMagicValue;/static const char* const KSuppressPlatSecDiagnostic = (const char*)1;/' s60_31/epoc32/include/e32def.h
+  if [ ! -f s60_31/epoc32/include/python/Python.h ] && [ -d pys60-sdk-src/files ]; then
+    cp -r pys60-sdk-src/files/epoc32/include/python s60_31/epoc32/include/
+    cp pys60-sdk-src/files/epoc32/release/armv5/lib/python222*.dso s60_31/epoc32/release/armv5/lib/
+  fi
+fi
+
 # 4. PyS60 1.4.5 SDK plugin: headers and python222.dso (for native .pyd modules)
 if [ ! -f s60_32/epoc32/include/python/Python.h ]; then
   mkdir -p pys60-sdk-src && cd pys60-sdk-src
@@ -71,6 +86,10 @@ if [ ! -f s60_32/epoc32/include/python/Python.h ]; then
   mkdir -p files && unzip -qo PythonForS60_SDK_3rdEd/sdk_files.zip -d files
   cp -r files/epoc32/include/python ../s60_32/epoc32/include/
   cp files/epoc32/release/armv5/lib/python222*.dso ../s60_32/epoc32/release/armv5/lib/
+  if [ -d ../s60_31/epoc32 ]; then
+    cp -r files/epoc32/include/python ../s60_31/epoc32/include/
+    cp files/epoc32/release/armv5/lib/python222*.dso ../s60_31/epoc32/release/armv5/lib/
+  fi
   cd ..
 fi
 
@@ -88,6 +107,11 @@ fi
 cat > env.sh <<EOF
 # source this file:  . $TOP/env.sh
 export EPOCROOT=$TOP/s60_32/
+export PATH=$TOP/gnupoc-bin:$TOP/csl-gcc/bin:\$PATH
+EOF
+cat > env-fp1.sh <<EOF
+# source this file for the S60 3rd FP1 (3.1) SDK:  . $TOP/env-fp1.sh
+export EPOCROOT=$TOP/s60_31/
 export PATH=$TOP/gnupoc-bin:$TOP/csl-gcc/bin:\$PATH
 EOF
 echo "Symbian toolchain ready: EPOCROOT=$TOP/s60_32/   (. ./env.sh to use it)"
