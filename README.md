@@ -1,20 +1,28 @@
-# Symbian S60 3rd Edition **FP2** toolchain for modern Linux
+# Symbian S60 3rd Edition toolchain (**FP2 + FP1**) for modern Linux
 
-> **For S60 3rd Edition Feature Pack 2 only** (S60 3.2, Symbian OS 9.3), e.g. the
-> **Nokia N79**. FP1 phones (S60 3.1, e.g. N82, N95) need the FP1 SDK instead. See
-> [Which phones](#which-phones-fp1-vs-fp2).
+> Builds for **S60 3rd Edition FP2** (S60 3.2, Symbian OS 9.3, e.g. **Nokia N79**) and,
+> as an optional second SDK, **S60 3rd Edition FP1** (S60 3.1, Symbian OS 9.2,
+> e.g. **Nokia N82**, N95, E51). See [Which phones](#which-phones-fp1-vs-fp2).
 
-This is a working **Symbian C++ toolchain for S60 3rd Edition Feature Pack 2**
-that runs on a **2026 x86_64 Linux** (tested on Manjaro with host GCC 16). It can build:
+This is a working **Symbian C++ toolchain for S60 3rd Edition** that runs on a
+**2026 x86_64 Linux** (tested on Manjaro with host GCC 16). It can build:
 
 - native Symbian DLLs / EXEs (GCCE, `armv5` / `gcce urel`)
 - native **Python for S60 1.4.5** extension modules (`.pyd`), the main reason this exists
 
+Two SDKs sit side by side and share the same compiler and tools. Pick one per shell:
+
+| Source this | `EPOCROOT` | For |
+|---|---|---|
+| `. ./env.sh` | `s60_32/` (S60 3.2, FP2) | N79, N85, E75, ... (default) |
+| `. ./env-fp1.sh` | `s60_31/` (S60 3.1, FP1) | N82, N95, E51, ... |
+
 The pieces are all from 2005–2010 and are getting hard to find. Nokia's
 download sites are gone, Forum Nokia is gone, and the Symbian Foundation is
 gone. This repository keeps **every original archive** (in its Releases, with
-checksums), plus a script that turns them into a toolchain in about a minute,
-and all the fixes that 15-year-old code needs to build on a current system.
+checksums, except the Nokia ones, which `fetch.sh` gets from archive.org), plus a
+script that turns them into a toolchain in about a minute, and all the fixes that
+15-year-old code needs to build on a current system.
 
 Everything installs **inside the repository folder**. Nothing goes to `/usr`, `/opt` or `$HOME`.
 
@@ -67,13 +75,33 @@ firmware; the edition is fixed per model:
 - **Python for S60 1.4.5** has one 3rd Edition runtime for all three
   (`PythonForS60_1_4_5_3rdEd.sis`).
 
+### Supporting FP1 and FP2 with one code base
+
+Build against **FP1** when you want one binary for both phones: anything that
+compiles on FP1 only uses APIs that FP2 also has. Things to watch:
+
+- FP2-only APIs, for example ECam *Advanced Settings* (flash / video light), do not exist
+  on FP1. Put them in a separate module (`foo.pyd` for FP2, `foo_fp1.pyd` for FP1) and
+  pick one at run time.
+- The `.pkg` platform dependency must say S60 3rd Edition (3.0 / 3.1), not 3.2 only,
+  or an FP1 phone refuses the install.
+- Plain Python for S60 code needs nothing special: the PyS60 1.4.5 runtime is the same
+  for both.
+- Compile-check in a scratch copy of the project: `abld` writes per-`EPOCROOT` files
+  into the project's `group/` folder, so building the same tree with both SDKs mixes them up.
+
+Checked against FP1 with this toolchain: a `.pyd` with C code (`tgnative`), a plain
+EXE (`rscfix`), and an FP1 camera module (`torchhw_fp1`).
+
 ## Quick start
 
 ```sh
 git clone https://github.com/manojanasuri16/symbian-s60v3-toolchain.git
 cd symbian-s60v3-toolchain
 sh setup.sh                    # fetches + checks the archives, builds everything
-. ./env.sh                     # EPOCROOT and PATH for this shell
+                               # (WITH_FP1=0 sh setup.sh skips the optional FP1 SDK, 355 MB)
+. ./env.sh                     # EPOCROOT and PATH for this shell (FP2)
+# . ./env-fp1.sh               # ...or the FP1 SDK instead
 sh examples/hellopyd/build.sh  # -> examples/hellopyd/out/hellopyd.pyd
 ```
 
@@ -121,7 +149,10 @@ sudo pacman -S --needed base-devel unshield perl flex bison zlib unzip curl lib3
 5. **FP2 API Plug-In Pack:** adds the ECam *Advanced Settings* API
    (`ecamadvancedsettings.h`, `ecamadvsettings.lib`) to the SDK. The public SDK
    does not ship it; it is needed for camera flash / video light control.
-6. Writes **`env.sh`**.
+6. **S60 3.1 (FP1) SDK** (optional, on by default): GnuPoc's `install_gnupoc_s60_31` unpacks
+   `S60_3rd_sdk_fp1.zip` into `s60_31/`, fixes the perl scripts, applies the same
+   `e32def.h` fix as FP2 and copies the PyS60 headers and `python222.dso` in.
+7. Writes **`env.sh`** and **`env-fp1.sh`**.
 
 ## Directory layout
 
@@ -158,7 +189,7 @@ Other projects can point at the toolchain with a variable instead of a fixed pat
 
 ```sh
 S=${SYMBIAN_SDK:-$HOME/symbian-s60v3-toolchain}
-export EPOCROOT=$S/s60_32/            # the trailing slash matters
+export EPOCROOT=$S/s60_32/            # the trailing slash matters (s60_31/ for FP1)
 export PATH=$S/gnupoc-bin:$S/csl-gcc/bin:$PATH
 ```
 
