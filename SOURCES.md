@@ -13,6 +13,7 @@ Nokia ones are downloaded from archive.org. `fetch.sh` checks every file against
 | `S60_3rd_FP2_SDK_v1_1_1.zip` | https://archive.org/download/nokia_sdks_n_dev_tools/S60_3rd_FP2_SDK_v1_1_1.zip (orig. Forum Nokia) | Nokia SDK EULA (proprietary) | no, from archive.org |
 | `S60_3rd_sdk_fp1.zip` | https://archive.org/download/nokia_sdks_n_dev_tools/S60_3rd_sdk_fp1.zip (orig. Forum Nokia; SHA-1 `4a7916977056832506994af445bca680a6c24ea8`, 371828742 bytes) | Nokia SDK EULA (proprietary) | no, from archive.org |
 | `S60_3rd_Ed_SDK_FP2_API_Plug-In_Pack_LLA_1_3.zip` | https://archive.org/download/nokia_sdks_n_dev_tools/S60_3rd_Ed_SDK_FP2_API_Plug-In_Pack_LLA_1_3.zip (orig. Forum Nokia) | Nokia Limited Licence Agreement (proprietary) | no, from archive.org |
+| `Nokia_Symbian_Belle_SDK_v1.0.zip` | https://archive.org/download/nokia_sdks_n_dev_tools/nokia_symbian_belle_v1.0.zip (orig. Nokia Developer; SHA-1 `e3af650cbfd88ab9c5cc778841445998c1ed6fda`, 848423310 bytes; InstallShield setup, for Symbian Belle / Nokia 808 PureView) | Nokia SDK EULA (proprietary) | no, from archive.org |
 
 The archive.org copies were checked against the archive.org SHA-1s and are
 byte-for-byte identical to the files used here:

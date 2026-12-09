@@ -23,6 +23,7 @@ MS=https://www.martin.st/symbian
 upstream() {
   case "$1" in
     gnu-csl-arm-*|gnupoc-package-*) echo "$MS/$1" ;;
+    Nokia_Symbian_Belle_SDK_v1.0.zip) echo "$AO/nokia_symbian_belle_v1.0.zip" ;;
     *) echo "$AO/$1" ;;
   esac
 }
