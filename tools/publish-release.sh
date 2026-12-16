@@ -6,7 +6,7 @@
 #   sh tools/publish-release.sh
 set -e
 cd "$(dirname "$0")/.."
-PUBLIC=${PUBLIC:-manojanasuri16/symbian-s60v3-toolchain}
+PUBLIC=${PUBLIC:-RetroSym/symbian-s60v3-toolchain}
 MIRRORS=$( [ -f .mirrors ] && grep -v '^#' .mirrors || true )
 TAG=archives
 

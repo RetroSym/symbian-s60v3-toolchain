@@ -15,7 +15,7 @@ mkdir -p downloads
 # GitHub "owner/repo" list and the release tag that holds the archives.
 # Override with: REPOS="me/fork" TAG=archives sh fetch.sh
 MIRRORS=$( [ -f .mirrors ] && grep -v '^#' .mirrors | tr '\n' ' ' || true )
-REPOS=${REPOS:-"manojanasuri16/symbian-s60v3-toolchain $MIRRORS"}
+REPOS=${REPOS:-"RetroSym/symbian-s60v3-toolchain $MIRRORS"}
 TAG=${TAG:-archives}
 
 AO=https://archive.org/download/nokia_sdks_n_dev_tools
