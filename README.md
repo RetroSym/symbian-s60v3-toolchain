@@ -96,7 +96,7 @@ EXE (`rscfix`), and an FP1 camera module (`torchhw_fp1`).
 ## Quick start
 
 ```sh
-git clone https://github.com/manojanasuri16/symbian-s60v3-toolchain.git
+git clone https://github.com/RetroSym/symbian-s60v3-toolchain.git
 cd symbian-s60v3-toolchain
 sh setup.sh                    # fetches + checks the archives, builds everything
                                # (WITH_FP1=0 sh setup.sh skips the optional FP1 SDK, 355 MB)
@@ -319,7 +319,7 @@ build was stopped before it finished, and GCCE 3.4.3 turned out to be enough.
 
 ## Setting this up with an AI agent
 
-[symbian-dev-kit](https://github.com/manojanasuri16/symbian-dev-kit) has an `AGENTS.md`, a portable skill and a short guide, so Claude Code (or Codex, Cursor, Gemini CLI) can run this setup and build apps for you.
+[symbian-dev-kit](https://github.com/RetroSym/symbian-dev-kit) has an `AGENTS.md`, a portable skill and a short guide, so Claude Code (or Codex, Cursor, Gemini CLI) can run this setup and build apps for you.
 
 ## Credits
 
@@ -333,8 +333,8 @@ build was stopped before it finished, and GCCE 3.4.3 turned out to be enough.
 
 ## Projects built with this toolchain
 
-- [RetroTele](https://github.com/manojanasuri16/RetroTele), [RetroSend](https://github.com/manojanasuri16/RetroSend) and [RetroTorch](https://github.com/manojanasuri16/RetroTorch): the N79 apps.
-- [telegram-call-engine-c](https://github.com/manojanasuri16/telegram-call-engine-c), [mtproto-py22](https://github.com/manojanasuri16/mtproto-py22), [opus-symbian-s60](https://github.com/manojanasuri16/opus-symbian-s60), [symbian-s60v3-media-notes](https://github.com/manojanasuri16/symbian-s60v3-media-notes), [symbian-torch-pyd](https://github.com/manojanasuri16/symbian-torch-pyd), [localsend-py22](https://github.com/manojanasuri16/localsend-py22) and [pys60-toolbox](https://github.com/manojanasuri16/pys60-toolbox): reusable parts extracted from them.
+- [RetroTele](https://github.com/RetroSym/RetroTele), [RetroSend](https://github.com/RetroSym/RetroSend) and [RetroTorch](https://github.com/RetroSym/RetroTorch): the N79 apps.
+- [telegram-call-engine-c](https://github.com/RetroSym/telegram-call-engine-c), [mtproto-py22](https://github.com/RetroSym/mtproto-py22), [opus-symbian-s60](https://github.com/RetroSym/opus-symbian-s60), [symbian-s60v3-media-notes](https://github.com/RetroSym/symbian-s60v3-media-notes), [symbian-torch-pyd](https://github.com/RetroSym/symbian-torch-pyd), [localsend-py22](https://github.com/RetroSym/localsend-py22) and [pys60-toolbox](https://github.com/RetroSym/pys60-toolbox): reusable parts extracted from them.
 - Everything is listed on [RetroArchive](https://manojanasuri16.github.io/RetroArchive/) (see the [Open source page](https://manojanasuri16.github.io/RetroArchive/opensource/)).
 
 ## Licence
