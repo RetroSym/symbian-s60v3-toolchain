@@ -335,7 +335,7 @@ build was stopped before it finished, and GCCE 3.4.3 turned out to be enough.
 
 - [RetroTele](https://github.com/RetroSym/RetroTele), [RetroSend](https://github.com/RetroSym/RetroSend) and [RetroTorch](https://github.com/RetroSym/RetroTorch): the N79 apps.
 - [telegram-call-engine-c](https://github.com/RetroSym/telegram-call-engine-c), [mtproto-py22](https://github.com/RetroSym/mtproto-py22), [opus-symbian-s60](https://github.com/RetroSym/opus-symbian-s60), [symbian-s60v3-media-notes](https://github.com/RetroSym/symbian-s60v3-media-notes), [symbian-torch-pyd](https://github.com/RetroSym/symbian-torch-pyd), [localsend-py22](https://github.com/RetroSym/localsend-py22) and [pys60-toolbox](https://github.com/RetroSym/pys60-toolbox): reusable parts extracted from them.
-- Everything is listed on [RetroArchive](https://manojanasuri16.github.io/RetroArchive/) (see the [Open source page](https://manojanasuri16.github.io/RetroArchive/opensource/)).
+- Everything is listed on [RetroArchive](https://retrosym.github.io/RetroArchive/) (see the [Open source page](https://retrosym.github.io/RetroArchive/opensource/)).
 
 ## Licence
 
