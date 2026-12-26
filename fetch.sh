@@ -5,6 +5,7 @@
 #      mirrors listed one per line in the git-ignored file .mirrors
 #      ("owner/repo"; uses `gh` when logged in)
 #   2. the original upstream / archive.org location
+#   3. for the Nokia archives: the copy on RetroArchive
 # Usage: sh fetch.sh            (all archives)
 #        sh fetch.sh FILE...    (only these)
 set -e
@@ -25,6 +26,16 @@ upstream() {
     gnu-csl-arm-*|gnupoc-package-*) echo "$MS/$1" ;;
     Nokia_Symbian_Belle_SDK_v1.0.zip) echo "$AO/nokia_symbian_belle_v1.0.zip" ;;
     *) echo "$AO/$1" ;;
+  esac
+}
+
+RA=https://github.com/manojanasuri16/RetroArchive-vault/releases/download
+backup() {
+  case "$1" in
+    S60_3rd_FP2_SDK_v1_1_1.zip) echo "$RA/s60-3.2-sdk-1.1.1/$1" ;;
+    S60_3rd_sdk_fp1.zip) echo "$RA/s60-3.1-sdk-fp1/$1" ;;
+    S60_3rd_Ed_SDK_FP2_API_Plug-In_Pack_LLA_1_3.zip) echo "$RA/s60-api-plugin-pack-1.3/$1" ;;
+    Nokia_Symbian_Belle_SDK_v1.0.zip) echo "$RA/symbian-belle-sdk-1.0/nokia_symbian_belle_v1.0.zip" ;;
   esac
 }
 
@@ -51,8 +62,16 @@ get() {
   done
   u=$(upstream "$f")
   echo "fetch   $f  <- $u"
-  sh "$TOP/tools/pget.sh" "$u" "downloads/$f" 8 >/dev/null || curl -fL --retry 5 -o "downloads/$f" "$u"
+  sh "$TOP/tools/pget.sh" "$u" "downloads/$f" 8 >/dev/null ||
+    curl -fL --retry 3 --connect-timeout 20 --speed-limit 1000 --speed-time 60 -o "downloads/$f" "$u"
   ok "$f" && { echo "ok      $f"; return 0; }
+  u=$(backup "$f")
+  if [ -n "$u" ]; then
+    rm -f "downloads/$f"
+    echo "backup  $f  <- $u"
+    curl -fL --retry 5 -o "downloads/$f" "$u"
+    ok "$f" && { echo "ok      $f"; return 0; }
+  fi
   echo "!! $f: download failed or checksum mismatch"; return 1
 }
 

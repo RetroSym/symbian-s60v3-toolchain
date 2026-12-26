@@ -133,7 +133,8 @@ sudo pacman -S --needed base-devel unshield perl flex bison zlib unzip curl lib3
 
 0. **`fetch.sh`** puts the archives into `downloads/` and checks each one against
    [`SHA256SUMS`](SHA256SUMS). For a missing file it tries this repo's GitHub
-   release `archives`, then the original upstream / archive.org URL. Archives you already have can simply be copied
+   release `archives`, then the original upstream / archive.org URL, then (Nokia files only) the copy on
+   [RetroArchive](https://retrosym.github.io/RetroArchive/sdks/). Archives you already have can simply be copied
    into `downloads/` first.
 1. **Compiler:** unpacks CodeSourcery GCCE 3.4.3 (`arm-none-symbianelf`, 2005Q1C) into `csl-gcc/`.
 2. **Native SDK tools:** builds GnuPoc's `elf2e32`, `petran`/`uidcrc`, `bmconv`,

@@ -2,7 +2,7 @@
 
 Every archive `setup.sh` uses, where it came from, and under which terms. The
 openly licensed archives are attached to the GitHub Release **`archives`**; the
-Nokia ones are downloaded from archive.org. `fetch.sh` checks every file against
+Nokia ones are downloaded from archive.org, or from RetroArchive if that fails. `fetch.sh` checks every file against
 [`SHA256SUMS`](SHA256SUMS).
 
 | File | Upstream (checked working 2026-11-22) | Licence | In the GitHub release |
@@ -30,7 +30,7 @@ SHA-256 of every file: [`SHA256SUMS`](SHA256SUMS).
 
 Giving credit does not give permission to redistribute. The S60 SDK and the API
 Plug-In Pack were free downloads, but their licences do not allow re-hosting.
-`fetch.sh` downloads them from archive.org and checks them against `SHA256SUMS`.
+`fetch.sh` downloads them from archive.org (or from RetroArchive if that fails) and checks them against `SHA256SUMS`.
 
 ## What is inside, briefly
 
